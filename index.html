@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Education Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="topbar__left">
+          <div class="logo">📘</div>
+          <h1 class="title">Learning Dashboard</h1>
+        </div>
+        <div class="topbar__center">
+          <label class="search">
+            <input type="search" placeholder="Search courses, lessons, assignments..." aria-label="Search" />
+            <span class="search__icon" aria-hidden="true">🔎</span>
+          </label>
+        </div>
+        <div class="topbar__right">
+          <div class="date" id="today">Today</div>
+          <div class="avatar" title="Student Profile" aria-label="Open profile">👩‍💻</div>
+        </div>
+      </header>
+
+      <main class="grid">
+        <!-- Progress metrics -->
+        <section id="grades" class="card metrics" aria-label="Student progress metrics">
+          <div class="card__header">
+            <h2>Progress Overview</h2>
+            <span class="subtle">Updated just now</span>
+          </div>
+          <div class="metrics__grid">
+            <div class="metric">
+              <div class="ring" style="--value: 82;" aria-label="Course completion 82%">
+                <div class="ring__center">
+                  <div class="ring__value">82%</div>
+                  <div class="ring__label">Completion</div>
+                </div>
+              </div>
+            </div>
+            <div class="metric">
+              <div class="ring ring--accent" style="--value: 91;" aria-label="Average score 91%">
+                <div class="ring__center">
+                  <div class="ring__value">91%</div>
+                  <div class="ring__label">Avg Score</div>
+                </div>
+              </div>
+            </div>
+            <div class="metric metric--stacked">
+              <div class="stat">
+                <div class="stat__label">Attendance</div>
+                <div class="stat__value">96%</div>
+                <div class="progress">
+                  <div class="progress__bar" style="--progress: 96%"></div>
+                </div>
+              </div>
+              <div class="stat">
+                <div class="stat__label">Study Streak</div>
+                <div class="stat__value">12 days</div>
+                <div class="chip chip--success">+3 this week</div>
+              </div>
+            </div>
+          </div>
+          <div class="metrics__footer">
+            <a class="btn btn--primary" href="#courses" role="button">Access Lessons</a>
+            <a class="btn" href="#assignments" role="button">Submit Work</a>
+            <a class="btn" href="#grades" role="button">View Grades</a>
+          </div>
+        </section>
+
+        <!-- Active courses -->
+        <section id="courses" class="card courses" aria-label="Active courses">
+          <div class="card__header">
+            <h2>Active Courses</h2>
+            <a class="link" href="#" aria-label="View all courses">View all</a>
+          </div>
+          <ul class="course-list">
+            <li class="course">
+              <div class="course__top">
+                <div class="course__title">Mathematics II</div>
+                <div class="course__percent">74%</div>
+              </div>
+              <div class="progress progress--lg">
+                <div class="progress__bar" style="--progress: 74%"></div>
+              </div>
+              <div class="course__meta">
+                <span class="chip">12/16 modules</span>
+                <button class="btn btn--sm">Continue</button>
+              </div>
+            </li>
+            <li class="course">
+              <div class="course__top">
+                <div class="course__title">World History</div>
+                <div class="course__percent">58%</div>
+              </div>
+              <div class="progress progress--lg">
+                <div class="progress__bar" style="--progress: 58%"></div>
+              </div>
+              <div class="course__meta">
+                <span class="chip">7/12 modules</span>
+                <button class="btn btn--sm">Resume</button>
+              </div>
+            </li>
+            <li class="course">
+              <div class="course__top">
+                <div class="course__title">Physics Fundamentals</div>
+                <div class="course__percent">89%</div>
+              </div>
+              <div class="progress progress--lg">
+                <div class="progress__bar" style="--progress: 89%"></div>
+              </div>
+              <div class="course__meta">
+                <span class="chip">17/19 modules</span>
+                <button class="btn btn--sm">Review</button>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Performance charts -->
+        <section class="card charts" aria-label="Performance charts">
+          <div class="card__header">
+            <h2>Performance</h2>
+            <div class="segmented">
+              <input type="radio" id="view-week" name="view" checked />
+              <label for="view-week">Weekly</label>
+              <input type="radio" id="view-month" name="view" />
+              <label for="view-month">Monthly</label>
+            </div>
+          </div>
+          <div class="chart-switcher">
+            <div class="chart chart--week">
+              <div class="bars">
+                <div class="bar" style="--h: 56%"><span>M</span></div>
+                <div class="bar" style="--h: 72%"><span>T</span></div>
+                <div class="bar" style="--h: 64%"><span>W</span></div>
+                <div class="bar" style="--h: 88%"><span>T</span></div>
+                <div class="bar" style="--h: 92%"><span>F</span></div>
+                <div class="bar" style="--h: 44%"><span>S</span></div>
+                <div class="bar" style="--h: 36%"><span>S</span></div>
+              </div>
+              <div class="legend">
+                <span class="dot dot--primary"></span> Score
+                <span class="dot dot--muted"></span> Avg
+              </div>
+            </div>
+            <div class="chart chart--month">
+              <svg class="linechart" viewBox="0 0 400 160" role="img" aria-label="Monthly performance line chart">
+                <defs>
+                  <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--primary-500)" stop-opacity="0.35" />
+                    <stop offset="100%" stop-color="var(--primary-500)" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path d="M10 120 C 40 80, 70 90, 100 70 S 160 60, 190 90 S 250 140, 280 100 S 340 60, 390 80" fill="none" stroke="var(--primary-500)" stroke-width="3" />
+                <path d="M10 120 C 40 80, 70 90, 100 70 S 160 60, 190 90 S 250 140, 280 100 S 340 60, 390 80 L 390 160 L 10 160 Z" fill="url(#grad)" />
+              </svg>
+              <div class="axis">
+                <span>W1</span><span>W2</span><span>W3</span><span>W4</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Current assignments -->
+        <section id="assignments" class="card assignments" aria-label="Current assignments">
+          <div class="card__header">
+            <h2>Current Assignments</h2>
+            <a class="link" href="#">See all</a>
+          </div>
+          <ul class="list">
+            <li class="list__item">
+              <div class="list__main">
+                <div class="list__title">Calculus: Problem Set 5</div>
+                <div class="list__sub">Due Today, 11:59 PM</div>
+              </div>
+              <div class="list__meta">
+                <span class="chip chip--warning">Pending</span>
+                <button class="btn btn--ghost">Submit</button>
+              </div>
+            </li>
+            <li class="list__item">
+              <div class="list__main">
+                <div class="list__title">History: Essay Draft</div>
+                <div class="list__sub">Due in 2 days</div>
+              </div>
+              <div class="list__meta">
+                <span class="chip chip--info">In Progress</span>
+                <button class="btn btn--ghost">Open</button>
+              </div>
+            </li>
+            <li class="list__item">
+              <div class="list__main">
+                <div class="list__title">Physics: Lab Report</div>
+                <div class="list__sub">Due in 5 days</div>
+              </div>
+              <div class="list__meta">
+                <span class="chip chip--success">Ready</span>
+                <button class="btn btn--ghost">Upload</button>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Upcoming deadlines -->
+        <section class="card deadlines" aria-label="Upcoming deadlines">
+          <div class="card__header">
+            <h2>Upcoming Deadlines</h2>
+          </div>
+          <ol class="timeline">
+            <li class="timeline__item">
+              <span class="timeline__dot"></span>
+              <div class="timeline__content">
+                <div class="timeline__title">Group Project Check-in</div>
+                <div class="timeline__sub">Tomorrow, 3:00 PM</div>
+              </div>
+              <span class="chip chip--info">Meeting</span>
+            </li>
+            <li class="timeline__item">
+              <span class="timeline__dot"></span>
+              <div class="timeline__content">
+                <div class="timeline__title">Biology Quiz</div>
+                <div class="timeline__sub">Thu, 9:00 AM</div>
+              </div>
+              <span class="chip chip--warning">Quiz</span>
+            </li>
+            <li class="timeline__item">
+              <span class="timeline__dot"></span>
+              <div class="timeline__content">
+                <div class="timeline__title">Art Portfolio Submission</div>
+                <div class="timeline__sub">Mon, 11:59 PM</div>
+              </div>
+              <span class="chip chip--success">Submit</span>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Recent achievements -->
+        <section class="card achievements" aria-label="Recent achievements">
+          <div class="card__header">
+            <h2>Recent Achievements</h2>
+          </div>
+          <div class="badges">
+            <div class="badge">
+              <div class="badge__icon">🏅</div>
+              <div class="badge__text">
+                <div class="badge__title">Top Scorer</div>
+                <div class="badge__sub">Math Quiz, 98%</div>
+              </div>
+            </div>
+            <div class="badge">
+              <div class="badge__icon">🔥</div>
+              <div class="badge__text">
+                <div class="badge__title">Study Streak</div>
+                <div class="badge__sub">10+ days</div>
+              </div>
+            </div>
+            <div class="badge">
+              <div class="badge__icon">🎯</div>
+              <div class="badge__text">
+                <div class="badge__title">Goal Reached</div>
+                <div class="badge__sub">Completed 3 modules</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Study time analytics -->
+        <section class="card study" aria-label="Study time analytics">
+          <div class="card__header">
+            <h2>Study Time</h2>
+            <span class="subtle">Last 7 days</span>
+          </div>
+          <div class="study__chart">
+            <div class="study__bar" style="--h: 36%"><span>M</span></div>
+            <div class="study__bar" style="--h: 52%"><span>T</span></div>
+            <div class="study__bar" style="--h: 64%"><span>W</span></div>
+            <div class="study__bar" style="--h: 80%"><span>T</span></div>
+            <div class="study__bar" style="--h: 68%"><span>F</span></div>
+            <div class="study__bar" style="--h: 40%"><span>S</span></div>
+            <div class="study__bar" style="--h: 22%"><span>S</span></div>
+          </div>
+          <div class="study__legend">
+            <div><span class="dot dot--primary"></span> Focused</div>
+            <div><span class="dot"></span> Total</div>
+          </div>
+        </section>
+
+        <!-- Quick actions (duplicated for visibility on mobile) -->
+        <section class="card actions" aria-label="Quick actions">
+          <div class="actions__grid">
+            <a class="action" href="#courses" role="button">
+              <span class="action__icon">📚</span>
+              <span class="action__text">Access Lessons</span>
+            </a>
+            <a class="action" href="#assignments" role="button">
+              <span class="action__icon">📤</span>
+              <span class="action__text">Submit Work</span>
+            </a>
+            <a class="action" href="#grades" role="button">
+              <span class="action__icon">✅</span>
+              <span class="action__text">View Grades</span>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>© 2025 EduBoard</span>
+        <nav class="footer__nav">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Help</a>
+        </nav>
+      </footer>
+    </div>
+
+    <!-- Optional: tiny inline script just to set today label without requiring JS elsewhere; can be removed if strict no-JS is required. -->
+    <script>
+      const el = document.getElementById('today');
+      try {
+        const d = new Date();
+        const fmt = d.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
+        if (el) el.textContent = fmt;
+      } catch (e) {}
+    </script>
+  </body>
+  </html>
+
