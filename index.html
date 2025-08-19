@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Student Dashboard</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand__logo" aria-hidden="true">🎓</span>
+        <span class="brand__name">EduTrack</span>
+      </div>
+      <nav class="quick-actions">
+        <button class="btn btn--primary">Access Lessons</button>
+        <button class="btn btn--secondary">Submit Work</button>
+        <button class="btn btn--ghost">View Grades</button>
+      </nav>
+    </header>
+
+    <main class="dashboard">
+      <section class="cards">
+        <!-- Progress Overview -->
+        <article class="card card--span-2">
+          <header class="card__header">
+            <h2 class="card__title">Progress Overview</h2>
+          </header>
+          <div class="card__body progress-overview">
+            <div class="ring">
+              <div class="ring__track"></div>
+              <div class="ring__progress" style="--value: 78"></div>
+              <div class="ring__label">
+                <div class="ring__value">78%</div>
+                <div class="ring__text">Overall Progress</div>
+              </div>
+            </div>
+            <div class="ring">
+              <div class="ring__track"></div>
+              <div class="ring__progress" style="--value: 3.6"></div>
+              <div class="ring__label">
+                <div class="ring__value">3.6</div>
+                <div class="ring__text">GPA</div>
+              </div>
+            </div>
+            <div class="ring">
+              <div class="ring__track"></div>
+              <div class="ring__progress" style="--value: 92"></div>
+              <div class="ring__label">
+                <div class="ring__value">92%</div>
+                <div class="ring__text">Attendance</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Active Courses -->
+        <article class="card">
+          <header class="card__header">
+            <h2 class="card__title">Active Courses</h2>
+          </header>
+          <div class="card__body list">
+            <div class="list__item">
+              <div class="list__main">
+                <div class="list__title">Mathematics 201</div>
+                <div class="list__meta">
+                  <span class="status status--in-progress">In Progress</span>
+                  <span class="pill">8/12 Lessons</span>
+                </div>
+              </div>
+              <div class="progress" aria-label="Mathematics progress">
+                <div class="progress__bar" style="--percent: 66%"></div>
+              </div>
+            </div>
+            <div class="list__item">
+              <div class="list__main">
+                <div class="list__title">Physics 110</div>
+                <div class="list__meta">
+                  <span class="status status--in-progress">In Progress</span>
+                  <span class="pill">5/10 Lessons</span>
+                </div>
+              </div>
+              <div class="progress" aria-label="Physics progress">
+                <div class="progress__bar" style="--percent: 50%"></div>
+              </div>
+            </div>
+            <div class="list__item">
+              <div class="list__main">
+                <div class="list__title">Computer Science 101</div>
+                <div class="list__meta">
+                  <span class="status status--completed">Completed</span>
+                  <span class="pill">10/10 Lessons</span>
+                </div>
+              </div>
+              <div class="progress" aria-label="CS progress">
+                <div class="progress__bar" style="--percent: 100%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Weekly Performance -->
+        <article class="card">
+          <header class="card__header">
+            <h2 class="card__title">Weekly Performance</h2>
+            <div class="card__subtitle">Average score per day</div>
+          </header>
+          <div class="card__body chart chart--weekly">
+            <div class="bar" style="--h: 68%"><span class="bar__label">Mon</span><span class="bar__value">68</span></div>
+            <div class="bar" style="--h: 74%"><span class="bar__label">Tue</span><span class="bar__value">74</span></div>
+            <div class="bar" style="--h: 81%"><span class="bar__label">Wed</span><span class="bar__value">81</span></div>
+            <div class="bar" style="--h: 59%"><span class="bar__label">Thu</span><span class="bar__value">59</span></div>
+            <div class="bar" style="--h: 88%"><span class="bar__label">Fri</span><span class="bar__value">88</span></div>
+            <div class="bar" style="--h: 72%"><span class="bar__label">Sat</span><span class="bar__value">72</span></div>
+            <div class="bar" style="--h: 64%"><span class="bar__label">Sun</span><span class="bar__value">64</span></div>
+          </div>
+        </article>
+
+        <!-- Monthly Performance -->
+        <article class="card">
+          <header class="card__header">
+            <h2 class="card__title">Monthly Performance</h2>
+            <div class="card__subtitle">Average score by week</div>
+          </header>
+          <div class="card__body chart chart--monthly">
+            <div class="bar" style="--h: 72%"><span class="bar__label">W1</span><span class="bar__value">72</span></div>
+            <div class="bar" style="--h: 79%"><span class="bar__label">W2</span><span class="bar__value">79</span></div>
+            <div class="bar" style="--h: 84%"><span class="bar__label">W3</span><span class="bar__value">84</span></div>
+            <div class="bar" style="--h: 76%"><span class="bar__label">W4</span><span class="bar__value">76</span></div>
+          </div>
+        </article>
+
+        <!-- Current Assignments -->
+        <article class="card">
+          <header class="card__header">
+            <h2 class="card__title">Current Assignments</h2>
+          </header>
+          <div class="card__body list">
+            <div class="list__item">
+              <div class="list__main">
+                <div class="list__title">Algebra: Quadratic Equations</div>
+                <div class="list__meta">
+                  <span class="pill pill--due">Due in 2 days</span>
+                  <span class="status status--in-progress">In Progress</span>
+                </div>
+              </div>
+              <div class="progress">
+                <div class="progress__bar" style="--percent: 40%"></div>
+              </div>
+            </div>
+            <div class="list__item">
+              <div class="list__main">
+                <div class="list__title">Physics: Motion Lab Report</div>
+                <div class="list__meta">
+                  <span class="pill pill--due-soon">Due tomorrow</span>
+                  <span class="status status--blocked">Needs Review</span>
+                </div>
+              </div>
+              <div class="progress">
+                <div class="progress__bar" style="--percent: 25%"></div>
+              </div>
+            </div>
+            <div class="list__item">
+              <div class="list__main">
+                <div class="list__title">CS: Data Structures Quiz</div>
+                <div class="list__meta">
+                  <span class="pill pill--new">New</span>
+                  <span class="status status--not-started">Not Started</span>
+                </div>
+              </div>
+              <div class="progress">
+                <div class="progress__bar" style="--percent: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Upcoming Deadlines -->
+        <article class="card">
+          <header class="card__header">
+            <h2 class="card__title">Upcoming Deadlines</h2>
+          </header>
+          <div class="card__body timeline">
+            <div class="timeline__item">
+              <div class="timeline__dot"></div>
+              <div class="timeline__content">
+                <div class="timeline__title">Chemistry: Lab Safety Quiz</div>
+                <div class="timeline__meta">Due Sep 21</div>
+              </div>
+            </div>
+            <div class="timeline__item">
+              <div class="timeline__dot"></div>
+              <div class="timeline__content">
+                <div class="timeline__title">History: Essay Draft</div>
+                <div class="timeline__meta">Due Sep 24</div>
+              </div>
+            </div>
+            <div class="timeline__item">
+              <div class="timeline__dot"></div>
+              <div class="timeline__content">
+                <div class="timeline__title">Math: Midterm Review</div>
+                <div class="timeline__meta">Due Sep 28</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Recent Achievements -->
+        <article class="card">
+          <header class="card__header">
+            <h2 class="card__title">Recent Achievements</h2>
+          </header>
+          <div class="card__body achievements">
+            <span class="badge">🏅 Top 10% in Physics</span>
+            <span class="badge">✅ Completed CS Module</span>
+            <span class="badge">🔥 14-Day Study Streak</span>
+          </div>
+        </article>
+
+        <!-- Study Time Analytics -->
+        <article class="card card--span-2">
+          <header class="card__header">
+            <h2 class="card__title">Study Time Analytics</h2>
+            <div class="card__subtitle">This week</div>
+          </header>
+          <div class="card__body study-time">
+            <div class="donut" style="--p1: 40; --p2: 30; --p3: 20; --p4: 10">
+              <div class="donut__center">
+                <div class="donut__value">12h</div>
+                <div class="donut__label">Total</div>
+              </div>
+            </div>
+            <ul class="legend">
+              <li><span class="legend__swatch legend__swatch--c1"></span> Mathematics <span class="legend__value">40%</span></li>
+              <li><span class="legend__swatch legend__swatch--c2"></span> Science <span class="legend__value">30%</span></li>
+              <li><span class="legend__swatch legend__swatch--c3"></span> CS <span class="legend__value">20%</span></li>
+              <li><span class="legend__swatch legend__swatch--c4"></span> Other <span class="legend__value">10%</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Quick Actions (secondary) -->
+        <article class="card">
+          <header class="card__header">
+            <h2 class="card__title">Quick Actions</h2>
+          </header>
+          <div class="card__body actions">
+            <a href="#" class="action">
+              <span class="action__icon">📘</span>
+              <span class="action__text">Go to Lessons</span>
+            </a>
+            <a href="#" class="action">
+              <span class="action__icon">📝</span>
+              <span class="action__text">Submit Assignment</span>
+            </a>
+            <a href="#" class="action">
+              <span class="action__icon">📊</span>
+              <span class="action__text">View Grades</span>
+            </a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+  <!-- This implementation is purely HTML + CSS. Charts use CSS conic-gradient and block bars. -->
+</html>
+
